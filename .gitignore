@@ -1,0 +1,44 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Dataset files
+data/raw/
+data/processed/
+data/external/
+
+# Local database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Model files
+# Keep the trained deployment model
+!models/agrovision_best.keras
+
+# Ignore alternative/generated models
+models/*.h5
+models/*.pb
+models/agrovision_final.keras
+
+# Python test and cache files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log

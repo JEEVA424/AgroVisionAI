@@ -1,0 +1,105 @@
+{
+  "model_path": "models\\agrovision_best.keras",
+  "validation_dir": "data\\processed\\validation",
+  "total_validation_images": 4134,
+  "num_classes": 15,
+  "overall_accuracy": 0.8907,
+  "macro_precision": 0.8707,
+  "macro_recall": 0.8954,
+  "macro_f1": 0.8782,
+  "weighted_precision": 0.8993,
+  "weighted_recall": 0.8907,
+  "weighted_f1": 0.8925,
+  "mean_predicted_confidence": 0.8919,
+  "lowest_recall_classes": [
+    {
+      "class_name": "Tomato_Early_blight",
+      "precision": 0.7171,
+      "recall": 0.735,
+      "f1_score": 0.7259,
+      "support": 200
+    },
+    {
+      "class_name": "Tomato_Septoria_leaf_spot",
+      "precision": 0.8689,
+      "recall": 0.7465,
+      "f1_score": 0.803,
+      "support": 355
+    },
+    {
+      "class_name": "Tomato__Tomato_mosaic_virus",
+      "precision": 0.913,
+      "recall": 0.84,
+      "f1_score": 0.875,
+      "support": 75
+    },
+    {
+      "class_name": "Tomato_Bacterial_spot",
+      "precision": 0.9181,
+      "recall": 0.8685,
+      "f1_score": 0.8926,
+      "support": 426
+    },
+    {
+      "class_name": "Potato___Late_blight",
+      "precision": 0.9158,
+      "recall": 0.87,
+      "f1_score": 0.8923,
+      "support": 200
+    }
+  ],
+  "top_confused_pairs": [
+    {
+      "true_class": "Tomato_Septoria_leaf_spot",
+      "predicted_class": "Tomato__Target_Spot",
+      "count": 32
+    },
+    {
+      "true_class": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "predicted_class": "Tomato__Target_Spot",
+      "count": 28
+    },
+    {
+      "true_class": "Tomato_Bacterial_spot",
+      "predicted_class": "Tomato_Septoria_leaf_spot",
+      "count": 20
+    },
+    {
+      "true_class": "Tomato_Late_blight",
+      "predicted_class": "Tomato_Early_blight",
+      "count": 19
+    },
+    {
+      "true_class": "Tomato_Septoria_leaf_spot",
+      "predicted_class": "Tomato_Leaf_Mold",
+      "count": 18
+    },
+    {
+      "true_class": "Tomato_Septoria_leaf_spot",
+      "predicted_class": "Tomato_Early_blight",
+      "count": 16
+    },
+    {
+      "true_class": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "predicted_class": "Tomato_Leaf_Mold",
+      "count": 16
+    },
+    {
+      "true_class": "Potato___Late_blight",
+      "predicted_class": "Potato___healthy",
+      "count": 14
+    },
+    {
+      "true_class": "Tomato_Septoria_leaf_spot",
+      "predicted_class": "Tomato_Bacterial_spot",
+      "count": 14
+    },
+    {
+      "true_class": "Tomato_Bacterial_spot",
+      "predicted_class": "Tomato__Target_Spot",
+      "count": 13
+    }
+  ],
+  "preprocessing_note": "Evaluation uses tf.keras.utils.image_dataset_from_directory (bilinear resize) + mobilenet_v2.preprocess_input, matching train_model.py. src/utils/predictor.py uses PIL Image.resize (default bicubic) + mobilenet_v2.preprocess_input, which may cause slight score differences on borderline images.",
+  "disclaimer": "Metrics reflect performance on the held-out PlantVillage validation split only. They must not be interpreted as real-world field accuracy, where lighting, backgrounds, occlusion, camera quality, and disease severity vary widely."
+}
