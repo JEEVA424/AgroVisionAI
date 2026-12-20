@@ -60,3 +60,79 @@ def validate_uploaded_image(
         "size_kb": round(len(file_bytes) / 1024.0, 1),
     }
     return True, None, metadata
+
+
+def validate_leaf_content(
+    file_bytes: bytes,
+    filename: str = "",
+    leaf_validator=None,
+    max_size_bytes: int = MAX_FILE_SIZE_BYTES,
+) -> Dict:
+    """Run two-stage upload validation: file checks followed by leaf screening.
+
+    Returns a dictionary with:
+    - ``is_valid``: True only if file checks pass AND image is screened as ``'leaf'``
+    - ``stage``: ``'file'`` | ``'screening'`` | ``'passed'``
+    - ``status``: ``'invalid_file'`` | ``'leaf'`` | ``'non_leaf'`` | ``'uncertain'`` | ``'error'``
+    - ``error_key``: localization key for UI error/warning messages
+    - ``metadata``: image metadata dict (width, height, format, size_kb)
+    - ``screening``: raw screening result dict (probabilities, error)
+    """
+    file_ok, error_key, metadata = validate_uploaded_image(
+        file_bytes=file_bytes,
+        filename=filename,
+        max_size_bytes=max_size_bytes,
+    )
+    if not file_ok:
+        return {
+            "is_valid": False,
+            "stage": "file",
+            "status": "invalid_file",
+            "error_key": error_key,
+            "metadata": None,
+            "screening": None,
+        }
+
+    if leaf_validator is None:
+        return {
+            "is_valid": False,
+            "stage": "screening",
+            "status": "error",
+            "error_key": "error_screening_unavailable",
+            "metadata": metadata,
+            "screening": {
+                "status": "error",
+                "leaf_probability": None,
+                "non_leaf_probability": None,
+                "error": "Leaf screening validator was not provided.",
+            },
+        }
+
+    screening = leaf_validator.predict(BytesIO(file_bytes))
+    status = screening.get("status", "error")
+
+    if status in ("leaf", "leaf_only", "whole_plant"):
+        return {
+            "is_valid": True,
+            "stage": "passed",
+            "status": status,
+            "error_key": "info_whole_plant_detected" if status == "whole_plant" else None,
+            "metadata": metadata,
+            "screening": screening,
+        }
+
+    if status in ("non_leaf", "non_plant"):
+        err = "error_non_leaf_image"
+    elif status == "uncertain":
+        err = "warning_uncertain_leaf"
+    else:
+        err = "error_screening_failed"
+
+    return {
+        "is_valid": False,
+        "stage": "screening",
+        "status": status,
+        "error_key": err,
+        "metadata": metadata,
+        "screening": screening,
+    }

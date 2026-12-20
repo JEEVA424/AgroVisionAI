@@ -1,0 +1,123 @@
+{
+  "model_path": "models\\leaf_screening_model.keras",
+  "class_names_path": "models\\leaf_screening_class_names.json",
+  "class_names": [
+    "leaf",
+    "non_leaf"
+  ],
+  "positive_class": "non_leaf (index 1)",
+  "architecture": "MobileNetV2 (frozen ImageNet base) + GlobalAveragePooling2D + Dropout(0.3) + Dense(1, sigmoid)",
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "seed": 42,
+  "epochs_requested": 5,
+  "epochs_completed": 5,
+  "dataset_stats": {
+    "counts_by_class": {
+      "leaf": {
+        "total_files": 16504,
+        "valid_images": 16504,
+        "invalid_images": 0,
+        "non_image_files": 0
+      },
+      "non_leaf": {
+        "total_files": 9469,
+        "valid_images": 9469,
+        "invalid_images": 0,
+        "non_image_files": 0
+      }
+    },
+    "total_valid": 25973,
+    "total_invalid": 0,
+    "invalid_samples": []
+  },
+  "split_counts": {
+    "train": {
+      "leaf": 13203,
+      "non_leaf": 7575,
+      "total": 20778
+    },
+    "validation": {
+      "leaf": 3301,
+      "non_leaf": 1894,
+      "total": 5195
+    }
+  },
+  "class_weights": {
+    "leaf": 0.7869,
+    "non_leaf": 1.3715
+  },
+  "validation_metrics_at_0_5": {
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "non_leaf_precision": 1.0,
+    "non_leaf_recall": 1.0,
+    "non_leaf_f1": 1.0,
+    "per_class": {
+      "leaf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 3301
+      },
+      "non_leaf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 1894
+      }
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "leaf",
+      "non_leaf"
+    ],
+    "matrix": [
+      [
+        3301,
+        0
+      ],
+      [
+        0,
+        1894
+      ]
+    ]
+  },
+  "threshold_analysis": {
+    "0.70": {
+      "leaf_accepted_rate": 1.0,
+      "leaf_rejected_as_non_leaf_rate": 0.0,
+      "leaf_uncertain_rate": 0.0,
+      "non_leaf_rejected_rate": 1.0,
+      "non_leaf_accepted_as_leaf_rate": 0.0,
+      "non_leaf_uncertain_rate": 0.0
+    },
+    "0.80": {
+      "leaf_accepted_rate": 0.9997,
+      "leaf_rejected_as_non_leaf_rate": 0.0,
+      "leaf_uncertain_rate": 0.0003,
+      "non_leaf_rejected_rate": 1.0,
+      "non_leaf_accepted_as_leaf_rate": 0.0,
+      "non_leaf_uncertain_rate": 0.0
+    },
+    "0.90": {
+      "leaf_accepted_rate": 0.9997,
+      "leaf_rejected_as_non_leaf_rate": 0.0,
+      "leaf_uncertain_rate": 0.0003,
+      "non_leaf_rejected_rate": 0.9995,
+      "non_leaf_accepted_as_leaf_rate": 0.0,
+      "non_leaf_uncertain_rate": 0.0005
+    }
+  },
+  "recommended_thresholds": {
+    "leaf_accept_threshold": 0.8,
+    "non_leaf_reject_threshold": 0.8
+  },
+  "limitations": "Non-leaf training data comes from Imagenette (everyday objects) and does not represent all possible non-leaf uploads (e.g., cartoons, close-up soil, skin, text, or other plant organs). Leaf data comes from PlantVillage (controlled backgrounds)."
+}

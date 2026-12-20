@@ -20,6 +20,7 @@ Thumbs.db
 data/raw/
 data/processed/
 data/external/
+data/screening/
 
 # Local database
 database/*.db
@@ -27,12 +28,17 @@ database/*.sqlite
 database/*.sqlite3
 
 # Model files
-# Keep the trained deployment model
+# Keep the trained deployment models
 !models/agrovision_best.keras
+!models/leaf_screening_model.keras
+!models/plant_screening_model.keras
 
-# Ignore alternative/generated models
+# Ignore alternative/generated models and checkpoints
 models/*.h5
 models/*.pb
+models/*.ckpt
+models/*.tmp
+models/checkpoints/
 models/agrovision_final.keras
 
 # Python test and cache files

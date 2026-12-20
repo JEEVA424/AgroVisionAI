@@ -264,8 +264,17 @@ def render_prediction_result(result: Dict, lang: str) -> None:
     st.caption(t("dataset_caption"))
 
 
-def render_disease_detection(lang: str, load_predictor_fn: Callable) -> None:
-    """Render the Disease Detection page with validation and single-save SQLite logic."""
+def render_disease_detection(
+    lang: str,
+    load_predictor_fn: Callable,
+    load_leaf_validator_fn: Callable = None,
+) -> None:
+    """Render the Disease Detection page with two-stage validation and single-save SQLite logic.
+
+    Stage 1: file extension, size limit, format, and pixel decoding validation.
+    Stage 2: binary Leaf vs Non-Leaf MobileNetV2 screening before calling the
+    15-class disease classifier.
+    """
     t = lambda key, **kwargs: get_text(key, lang, **kwargs)
 
     st.subheader(f"🔬 {t('detection_heading')}")
@@ -309,45 +318,126 @@ def render_disease_detection(lang: str, load_predictor_fn: Callable) -> None:
             with action_col:
                 st.write("")
                 if st.button(f"🔍 {t('detect_button')}", type="primary", use_container_width=True):
-                    try:
-                        with st.spinner(t("analyzing_spinner")):
-                            predictor = load_predictor_fn()
-                            result = predictor.predict(BytesIO(file_bytes))
+                    # Stage 2: Binary Leaf vs Non-Leaf screening BEFORE disease classification
+                    screening_passed = False
+                    screening_result = None
+                    validator = None
 
-                            class_name = result["class_name"]
-                            confidence = float(result["confidence"]) * 100.0
-                            is_healthy = is_healthy_class(class_name)
-                            top_preds = build_top_predictions(
-                                result.get("all_predictions", []),
-                                predictor.class_names,
-                                top_k=3,
+                    if load_leaf_validator_fn is not None:
+                        try:
+                            with st.spinner(t("screening_spinner")):
+                                validator = load_leaf_validator_fn()
+                                screening_result = validator.predict(BytesIO(file_bytes))
+                        except Exception as exc:
+                            screening_result = {
+                                "status": "error",
+                                "leaf_probability": None,
+                                "non_leaf_probability": None,
+                                "error": str(exc),
+                            }
+
+                        status = screening_result.get("status", "error")
+                        p_leaf = screening_result.get("leaf_probability")
+                        p_non_leaf = screening_result.get("non_leaf_probability")
+
+                        if status in ("leaf", "leaf_only"):
+                            screening_passed = True
+                        elif status == "whole_plant":
+                            # Do not automatically send whole-plant photos to the single-leaf
+                            # 15-class disease classifier; guide user to upload a close-up leaf.
+                            st.session_state.latest_result = None
+                            st.info(f"🌿 {t('info_whole_plant_detected')}")
+                            whole_probs = screening_result.get("probabilities") or {}
+                            whole_score = whole_probs.get("whole_plant")
+                            if whole_score is not None:
+                                st.caption(
+                                    t("screening_status_whole_plant", score=float(whole_score) * 100.0)
+                                )
+                        elif status in ("non_leaf", "non_plant"):
+                            st.session_state.latest_result = None
+                            st.warning(f"🚫 {t('error_non_leaf_image')}")
+                            if p_leaf is not None and p_non_leaf is not None:
+                                st.caption(
+                                    t(
+                                        "screening_status_non_leaf",
+                                        non_leaf=p_non_leaf * 100.0,
+                                        leaf=p_leaf * 100.0,
+                                    )
+                                )
+                        elif status == "uncertain":
+                            st.session_state.latest_result = None
+                            st.warning(f"⚠️ {t('warning_uncertain_leaf')}")
+                            if p_leaf is not None and p_non_leaf is not None:
+                                st.caption(
+                                    t(
+                                        "screening_status_uncertain",
+                                        leaf=p_leaf * 100.0,
+                                        non_leaf=p_non_leaf * 100.0,
+                                    )
+                                )
+                        else:
+                            st.session_state.latest_result = None
+                            if validator is not None and not getattr(validator, "is_available", False):
+                                st.error(t("error_screening_unavailable"))
+                            else:
+                                st.error(
+                                    t(
+                                        "error_screening_failed",
+                                        error=screening_result.get("error", "Unknown error"),
+                                    )
+                                )
+                    else:
+                        st.session_state.latest_result = None
+                        st.error(t("error_screening_unavailable"))
+
+                    if screening_passed:
+                        try:
+                            with st.spinner(t("analyzing_spinner")):
+                                predictor = load_predictor_fn()
+                                result = predictor.predict(BytesIO(file_bytes))
+
+                                class_name = result["class_name"]
+                                confidence = float(result["confidence"]) * 100.0
+                                is_healthy = is_healthy_class(class_name)
+                                top_preds = build_top_predictions(
+                                    result.get("all_predictions", []),
+                                    predictor.class_names,
+                                    top_k=3,
+                                )
+
+                            base_info = get_disease_info(class_name)
+                            scan_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                            scan_id = save_scan(
+                                class_name=class_name,
+                                crop_name=base_info["crop"],
+                                disease_name=base_info["disease"],
+                                confidence=confidence,
+                                healthy=is_healthy,
+                                scan_time=scan_time,
                             )
 
-                        base_info = get_disease_info(class_name)
-                        scan_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                        scan_id = save_scan(
-                            class_name=class_name,
-                            crop_name=base_info["crop"],
-                            disease_name=base_info["disease"],
-                            confidence=confidence,
-                            healthy=is_healthy,
-                            scan_time=scan_time,
-                        )
-
-                        st.session_state.latest_result = {
-                            "id": scan_id,
-                            "class_name": class_name,
-                            "crop_name": base_info["crop"],
-                            "disease_name": base_info["disease"],
-                            "confidence": confidence,
-                            "healthy": is_healthy,
-                            "scan_time": scan_time,
-                            "time": scan_time,
-                            "top_predictions": top_preds,
-                        }
-                    except Exception as error:
-                        st.error(t("prediction_error", error=error))
+                            st.session_state.latest_result = {
+                                "id": scan_id,
+                                "class_name": class_name,
+                                "crop_name": base_info["crop"],
+                                "disease_name": base_info["disease"],
+                                "confidence": confidence,
+                                "healthy": is_healthy,
+                                "scan_time": scan_time,
+                                "time": scan_time,
+                                "top_predictions": top_preds,
+                                "leaf_screening_score": (
+                                    float(screening_result["leaf_probability"]) * 100.0
+                                    if screening_result and screening_result.get("leaf_probability") is not None
+                                    else None
+                                ),
+                            }
+                        except Exception as error:
+                            st.error(t("prediction_error", error=error))
 
     # Re-render latest result on reruns / language switches without saving again
     if st.session_state.latest_result is not None:
+        leaf_score = st.session_state.latest_result.get("leaf_screening_score")
+        if leaf_score is not None:
+            st.caption(f"🌿 {t('screening_status_leaf', score=leaf_score)}")
         render_prediction_result(st.session_state.latest_result, lang)

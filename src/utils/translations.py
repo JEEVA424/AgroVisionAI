@@ -96,6 +96,26 @@ UI_TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "error_invalid_format": "The uploaded file is not a valid JPEG or PNG image.",
         "error_file_too_large": "File is too large ({size_mb:.1f} MB). Maximum allowed size is {max_mb} MB.",
         "error_corrupted_image": "This image could not be decoded or appears corrupted. Please upload another clear leaf photo.",
+        "error_non_leaf_image": "Invalid image. Please upload a clear image of a crop or plant leaf for disease detection.",
+        "warning_uncertain_leaf": (
+            "Uncertain image: The screening model could not confirm whether this photo shows a crop leaf. "
+            "Please upload a clearer, closer photo of a single plant leaf."
+        ),
+        "info_whole_plant_detected": (
+            "Plant image detected. For more accurate disease identification, "
+            "upload a clear close-up image of an affected leaf."
+        ),
+        "screening_status_whole_plant": "Whole plant detected ({score:.1f}%)",
+        "proceed_whole_plant_button": "Run Preliminary Screening Anyway",
+        "error_screening_unavailable": (
+            "Leaf screening validation model is currently unavailable. "
+            "Please ensure models/leaf_screening_model.keras is present before running detection."
+        ),
+        "error_screening_failed": "Leaf screening validation failed. Please try another clear leaf image. Details: {error}",
+        "screening_status_leaf": "Leaf image verified (Screening confidence: {score:.1f}%)",
+        "screening_status_non_leaf": "Screening score — Non-leaf: {non_leaf:.1f}% | Leaf: {leaf:.1f}%",
+        "screening_status_uncertain": "Screening score — Leaf: {leaf:.1f}% | Non-leaf: {non_leaf:.1f}%",
+        "screening_spinner": "Checking whether the uploaded image shows a plant leaf...",
         "image_meta_caption": "Format: {format} · Resolution: {width}×{height} px · Size: {size_kb:.1f} KB",
         "summary_card_score": "Model Score",
         "top3_heading": "Top-3 Predictions",
@@ -265,6 +285,26 @@ UI_TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "error_invalid_format": "பதிவேற்றப்பட்ட கோப்பு சரியான JPEG அல்லது PNG படம் அல்ல.",
         "error_file_too_large": "கோப்பு மிகப் பெரியதாக உள்ளது ({size_mb:.1f} MB). அதிகபட்ச அனுமதிக்கப்பட்ட அளவு {max_mb} MB.",
         "error_corrupted_image": "இந்தப் படத்தைப் படிக்க முடியவில்லை அல்லது அது சேதமடைந்துள்ளது. வேறொரு தெளிவான இலைப் படத்தைப் பதிவேற்றவும்.",
+        "error_non_leaf_image": "தவறான படம். பயிர் அல்லது தாவர இலையின் தெளிவான படத்தை நோய் கண்டறிதலுக்காக பதிவேற்றவும்.",
+        "warning_uncertain_leaf": (
+            "நிச்சயமற்ற படம்: இந்தப் படம் ஒரு பயிர் இலையைக் காட்டுகிறதா என்பதை சரிபார்ப்பு மாதிரி உறுதிப்படுத்த முடியவில்லை. "
+            "ஒற்றை தாவர இலையின் தெளிவான, அருகிலுள்ள படத்தைப் பதிவேற்றவும்."
+        ),
+        "info_whole_plant_detected": (
+            "தாவரப் படம் கண்டறியப்பட்டது. துல்லியமான நோய் கண்டறிதலுக்கு "
+            "பாதிக்கப்பட்ட இலையின் தெளிவான நெருக்கமான படத்தைப் பதிவேற்றவும்."
+        ),
+        "screening_status_whole_plant": "முழுத் தாவரம் கண்டறியப்பட்டது ({score:.1f}%)",
+        "proceed_whole_plant_button": "ஆரம்பகட்டப் பரிசோதனையைத் தொடரவும்",
+        "error_screening_unavailable": (
+            "இலை சரிபார்ப்பு மாதிரி தற்போது கிடைக்கவில்லை. "
+            "நோய் கண்டறிதலை இயக்கும் முன் models/leaf_screening_model.keras கோப்பு உள்ளதா என உறுதிப்படுத்தவும்."
+        ),
+        "error_screening_failed": "இலை சரிபார்ப்பு தோல்வியடைந்தது. வேறொரு தெளிவான இலைப் படத்தை முயற்சிக்கவும். விவரம்: {error}",
+        "screening_status_leaf": "இலைப் படம் உறுதிப்படுத்தப்பட்டது (சரிபார்ப்பு நம்பிக்கை: {score:.1f}%)",
+        "screening_status_non_leaf": "சரிபார்ப்பு மதிப்பு — இலை அல்லாதது: {non_leaf:.1f}% | இலை: {leaf:.1f}%",
+        "screening_status_uncertain": "சரிபார்ப்பு மதிப்பு — இலை: {leaf:.1f}% | இலை அல்லாதது: {non_leaf:.1f}%",
+        "screening_spinner": "பதிவேற்றப்பட்ட படம் தாவர இலையா என்பதைச் சரிபார்க்கிறது...",
         "image_meta_caption": "வடிவம்: {format} · அளவு: {width}×{height} px · கோப்பு அளவு: {size_kb:.1f} KB",
         "summary_card_score": "மாதிரி மதிப்பு",
         "top3_heading": "முதல் 3 கணிப்புகள்",

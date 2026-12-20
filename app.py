@@ -103,6 +103,12 @@ def load_predictor():
     return AgroVisionPredictor()
 
 
+@st.cache_resource
+def load_leaf_validator():
+    from src.utils.leaf_validator import LeafScreeningValidator
+    return LeafScreeningValidator()
+
+
 # --------------------------------
 # DATABASE & SESSION STATE INITIALIZATION
 # --------------------------------
@@ -196,7 +202,7 @@ if page == "dashboard":
 # ================================================
 
 elif page == "detection":
-    render_disease_detection(lang, load_predictor)
+    render_disease_detection(lang, load_predictor, load_leaf_validator)
 
 
 # ================================================
