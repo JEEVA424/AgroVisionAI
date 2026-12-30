@@ -1,8 +1,14 @@
 # AgroVision AI 🌱
 
 <p align="center">
-  <strong>AI-powered crop disease detection with a bilingual Streamlit experience</strong><br/>
-  Identify possible crop diseases from leaf images and explore helpful disease information, scan history, and analytics.
+  <strong>🌿 Smarter Crop Care. Powered by AI.</strong><br/>
+  An AI-powered crop disease detection experience with English and Tamil support.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/AI-Crop%20Health-2E7D32?style=flat-square" alt="AI Crop Health" />
+  <img src="https://img.shields.io/badge/Interface-Bilingual-388E3C?style=flat-square" alt="Bilingual interface" />
+  <img src="https://img.shields.io/badge/Deployment-Streamlit%20Cloud-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit Cloud deployment" />
 </p>
 
 <p align="center">
@@ -23,7 +29,14 @@ It helps users identify possible crop diseases from leaf images using deep learn
 
 > **Try it live:** [agrovision-ai-jeeva424.streamlit.app](https://agrovision-ai-jeeva424.streamlit.app/)
 
-## Table of Contents
+## 🧭 Explore the Project
+
+| 🚀 Live Demo | 💻 Source Code | 🧪 Model & Testing |
+|:---:|:---:|:---:|
+| [Open AgroVision AI](https://agrovision-ai-jeeva424.streamlit.app/) | [View on GitHub](https://github.com/JEEVA424/AgroVisionAI) | [Evaluation details](#model-evaluation) |
+
+<details>
+<summary><strong>📚 Table of Contents</strong></summary>
 
 - [Live Application](#live-application)
 - [Features](#features)
@@ -43,17 +56,23 @@ It helps users identify possible crop diseases from leaf images using deep learn
 - [Project Status](#project-status)
 - [License](#license)
 
+</details>
+
 ---
 
-## Live Application
+## 🚀 Live Application
 
 <p align="center">
   <a href="https://agrovision-ai-jeeva424.streamlit.app/">
-    <img src="https://img.shields.io/badge/OPEN_AGROVISION_AI-Click_to_launch_the_live_application-176B3A?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the live AgroVision AI application" />
+    <img src="https://img.shields.io/badge/🌱_TRY_AGROVISION_AI-Launch_the_live_application-176B3A?style=for-the-badge&logo=streamlit&logoColor=white" alt="Launch AgroVision AI" />
   </a>
 </p>
 
-The deployed application is available on Streamlit Community Cloud. Open the live demo to explore the dashboard, upload a leaf image for disease detection, review scan history, and view application information.
+<p align="center">
+  <em>Explore the deployed application and experience AI-assisted crop disease detection.</em>
+</p>
+
+The live application includes the Dashboard, Disease Detection, Scan History, and About pages. It supports both English and Tamil.
 
 ## Features
 
@@ -331,4 +350,10 @@ No license has been added yet. Add an appropriate open-source license before dis
 
 ---
 
-**AgroVision AI – Empowering Smart Farming Through Artificial Intelligence 🌱**
+<p align="center">
+  <strong>🌱 AgroVision AI</strong><br/>
+  <em>Empowering Smart Farming Through Artificial Intelligence</em><br/><br/>
+  <a href="https://agrovision-ai-jeeva424.streamlit.app/">Launch Live App</a>
+  ·
+  <a href="https://github.com/JEEVA424/AgroVisionAI">Explore Source Code</a>
+</p>
