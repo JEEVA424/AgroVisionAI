@@ -1,19 +1,48 @@
 # AgroVision AI 🌱
 
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-Deep%20Learning-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![Keras](https://img.shields.io/badge/Keras-Model%20Inference-D00000?style=flat-square&logo=keras&logoColor=white)](https://keras.io/)
+[![Languages](https://img.shields.io/badge/Languages-English%20%7C%20Tamil-2E8B57?style=flat-square)](#supported-languages)
+
 An AI-powered crop disease detection and smart farming assistant built using Python, TensorFlow, and Streamlit.
 
 AgroVision AI helps users identify possible crop diseases from leaf images using deep learning. It also provides disease information, preventive measures, general farming recommendations, scan history, and analytics through a bilingual web application.
 
+## Table of Contents
+
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [AI Model Information](#ai-model-information)
+  - [Model Evaluation](#model-evaluation)
+- [Supported Languages](#supported-languages)
+- [Installation and Setup](#installation-and-setup)
+  - [Prerequisites](#prerequisites)
+- [Project Structure](#project-structure)
+- [Automated Testing](#automated-testing)
+- [Deployment](#deployment)
+  - [Deployment Steps](#deployment-steps)
+  - [Database Note](#database-note)
+- [Limitations](#limitations)
+- [Future Enhancements](#future-enhancements)
+- [Project Status](#project-status)
+- [License](#license)
+
+---
+
 ## Features
 
-- **AI Crop Disease Detection:** Analyze uploaded leaf images using a trained deep learning model.
-- **Top-3 Predictions:** Display the three most likely disease classifications with confidence scores.
-- **Disease Information:** View symptoms, causes, prevention methods, and recommendations for detected diseases.
-- **Bilingual Interface:** Supports English and Tamil.
-- **Scan History:** Save, view, and manage previous disease detection results.
-- **Analytics Dashboard:** Visualize scan statistics, disease distribution, crop distribution, healthy versus diseased results, and activity trends.
-- **Image Validation:** Supports JPG, JPEG, and PNG images with a maximum upload size of 10 MB.
-- **Responsive Interface:** Built with Streamlit for an accessible web-based experience.
+| Feature | Description |
+|---|---|
+| **AI Crop Disease Detection** | Analyze uploaded leaf images using a trained deep learning model. |
+| **Top-3 Predictions** | Display the three most likely disease classifications with confidence scores. |
+| **Disease Information** | View symptoms, causes, prevention methods, and recommendations for detected diseases. |
+| **Bilingual Interface** | Supports English and Tamil. |
+| **Scan History** | Save, view, and manage previous disease detection results. |
+| **Analytics Dashboard** | Visualize scan statistics, disease distribution, crop distribution, healthy versus diseased results, and activity trends. |
+| **Image Validation** | Supports JPG, JPEG, and PNG images with a maximum upload size of 10 MB. |
+| **Responsive Interface** | Built with Streamlit for an accessible web-based experience. |
 
 ## Technology Stack
 
@@ -38,14 +67,16 @@ AgroVision AI uses a trained MobileNetV2-based image classification model to ide
 
 **Model specifications:**
 
-- Architecture: MobileNetV2
-- Input image dimensions: 224 × 224 pixels
-- Number of output classes: 15
-- Total parameters: 2,277,199
-- Dataset: PlantVillage
-- Model file: `models/agrovision_best.keras`
-- Class mapping: `models/class_names.json`
-- Image preprocessing: MobileNetV2 `preprocess_input`
+| Specification | Details |
+|---|---|
+| Architecture | MobileNetV2 |
+| Input image dimensions | 224 × 224 pixels |
+| Number of output classes | 15 |
+| Total parameters | 2,277,199 |
+| Dataset | PlantVillage |
+| Model file | `models/agrovision_best.keras` |
+| Class mapping | `models/class_names.json` |
+| Image preprocessing | MobileNetV2 `preprocess_input` |
 
 ### Model Evaluation
 
@@ -61,7 +92,7 @@ The model was evaluated using 4,134 held-out validation images from the PlantVil
 | Weighted Recall | 89.07% |
 | Weighted F1-score | 89.25% |
 
-**Evaluation reports:**
+**Evaluation reports**
 
 The following evaluation files are available in the `reports/` directory:
 
@@ -69,7 +100,7 @@ The following evaluation files are available in the `reports/` directory:
 - `confusion_matrix.png` – Visualization of classification performance.
 - `evaluation_summary.json` – Overall evaluation metrics.
 
-**Model limitations:**
+**Model limitations**
 
 The PlantVillage dataset contains images captured under relatively controlled conditions. Real-world field images may produce lower accuracy because of lighting, backgrounds, image quality, and variations in plant symptoms.
 
@@ -112,7 +143,7 @@ python -m venv .venv
 For Windows PowerShell:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.\\.venv\\Scripts\\Activate.ps1
 ```
 
 ### 4. Upgrade pip
